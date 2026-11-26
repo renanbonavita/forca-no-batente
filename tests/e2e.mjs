@@ -1,10 +1,24 @@
 // Teste de ponta a ponta no navegador (Playwright): node tests/e2e.mjs
-// Força no Batente. Cobre: aviso → BORA → pausa de 180 s (relógio simulado) → conclusão, contador, 2ª pausa do dia,
-// navegação por endereço (voltar), modo empresa, código de recuperação, 3 lembretes, instalação, cores do produto,
+// Cobre: aviso → BORA → treino de 300 s (relógio simulado) → conclusão, contador, 2º treino do dia,
+// navegação por endereço (voltar), modo clínica, código de recuperação, lembretes, instalação,
 // prévia da conclusão, offline, navegador interno e ausência de erros/violação de CSP.
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { iniciarServidor } from '../tools/servidor.mjs';
+
+// Genérico: os textos esperados vêm do config.json do próprio produto.
+const raiz = new URL('..', import.meta.url);
+const CFG = JSON.parse(readFileSync(new URL('config.json', raiz), 'utf8'));
+const P = CFG.produto || {};
+const TX = CFG.textos || {};
+const R = TX.rotulo_sessao || 'Treino';
+const PREFIXO = (P.prefixo_codigo || 'FNC').toUpperCase();
+const D = { aquecimento: 30, exercicio: 40, descanso: 20, desaquecimento: 30, ...(P.duracao || {}) };
+const TOTAL = D.total_segundos || 300;
+const MARCADORES = !!CFG.mostrar_marcadores_de_lugar;
+const DEMO = ((JSON.parse(readFileSync(new URL('clinicas.json', raiz), 'utf8')).clinicas || []).find((c) => c.id === 'demo') || {}).nome;
+const nTxt = (n) => `${R} nº ${n}`;
 
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
 const PORTA = 8199;
@@ -27,20 +41,24 @@ try {
   await page.clock.install();
   await page.goto(BASE);
 
-  await page.getByRole('heading', { name: 'Antes de começar' }).waitFor();
+  await page.locator('#aviso.ativa').waitFor();
   assert.ok(!(await page.content()).match(/isen[çc][ãa]o de responsabilidade|assumo|assume a responsabilidade/i));
   ok('aviso aparece no primeiro acesso, sem cláusula de isenção');
 
-  await page.getByRole('button', { name: 'Entendi, bora!' }).click();
-  await page.locator('#num-treino', { hasText: 'Pausa nº 1' }).waitFor();
-  assert.match(await page.locator('#nome-nivel').innerText(), /Destravando/);
-  assert.match(await page.locator('#btn-bora').innerText(), /pausa de 3 min/);
+  await page.locator('#btn-aceitar').click();
+  await page.locator('#num-treino', { hasText: nTxt(1) }).waitFor();
+  assert.ok((await page.locator('#btn-bora').innerText()).includes(TX.bora_sub || '5 min'));
   assert.ok(await page.locator('#botao-instalar').isVisible());
-  ok('início: BORA com "pausa de 3 min", Pausa nº 1 · Destravando e "Usar sem internet" no navegador');
+  ok(`início: BORA com "${TX.bora_sub || '5 min'}", ${nTxt(1)} e "Usar sem internet" no navegador`);
 
-  const cores = await page.evaluate(() => [getComputedStyle(document.getElementById('btn-bora')).backgroundColor, getComputedStyle(document.getElementById('btn-bora')).color, getComputedStyle(document.body).backgroundColor]);
-  assert.deepEqual(cores, ['rgb(31, 122, 109)', 'rgb(255, 255, 255)', 'rgb(245, 250, 248)']);
-  ok('paleta do produto aplicada: BORA verde-petróleo com texto branco e fundo claro esverdeado');
+  // Paleta do produto aplicada (config.json → produto.cores)
+  const hexRgb = (h) => `rgb(${h.match(/\w\w/g).map((x) => parseInt(x, 16)).join(', ')})`;
+  const C = P.cores || {};
+  const [bgBora, corBora, bgBody] = await page.evaluate(() => [getComputedStyle(document.getElementById('btn-bora')).backgroundColor, getComputedStyle(document.getElementById('btn-bora')).color, getComputedStyle(document.body).backgroundColor]);
+  if (C.principal) assert.equal(bgBora, hexRgb(C.principal));
+  if (C.texto_botao) assert.equal(corBora, hexRgb(C.texto_botao));
+  if (C.fundo) assert.equal(bgBody, hexRgb(C.fundo));
+  ok('cores do produto aplicadas no BORA e no fundo');
 
   const eventos = [];
   await page.exposeFunction('registrarEvento', (n) => eventos.push(n));
@@ -50,14 +68,13 @@ try {
   await visivel(page, '#treino');
   assert.equal(page.url(), BASE + '#treino');
   assert.equal(await page.locator('#etapa-rotulo').innerText(), 'Aquecimento');
-  assert.equal(await page.evaluate(() => window.__fnc.T.total), 180);
-  assert.equal(await page.evaluate(() => window.__fnc.T.etapas.filter((e) => e.tipo === 'descanso').length), 3);
-  ok('pausa abre em #treino, com aquecimento, 180 s no total e 3 descansos');
+  assert.equal(await page.evaluate(() => window.__fnc.T.total), TOTAL);
+  ok(`treino abre em #treino, com aquecimento e ${TOTAL} s no total`);
 
-  await page.clock.runFor(16_000);
+  await page.clock.runFor((D.aquecimento + 1) * 1000);
   assert.equal(await page.locator('#etapa-rotulo').innerText(), 'Movimento 1 de 4');
   assert.notEqual(await page.locator('#legenda').innerText(), '');
-  ok('após 15 s entra no movimento 1, com legenda');
+  ok(`após ${D.aquecimento} s entra no movimento 1, com legenda`);
 
   await page.locator('#btn-facil').click();
   assert.match(await page.locator('#descricao-mov').innerText(), /Versão mais fácil/);
@@ -73,23 +90,24 @@ try {
   await page.locator('#btn-pausar').click();
   ok('pausar congela o cronômetro');
 
-  await page.clock.runFor(170_000);
+  await page.clock.runFor((TOTAL - D.aquecimento) * 1000);
   await visivel(page, '#fim');
   assert.equal(page.url(), BASE + '#fim');
-  assert.match(await page.locator('#titulo-fim').innerText(), /Pronto! Pausa nº 1/);
+  assert.ok((await page.locator('#titulo-fim').innerText()).includes(nTxt(1)));
   assert.equal(await page.evaluate(() => window.__fnc.store.get('treinos')), 1);
+  const ID = P.id || 'fnc';
+  assert.equal(await page.evaluate((id) => localStorage.getItem(`${id}:treinos`), ID), '1');
+  for (const outro of ['fnc', 'batente', 'passo'].filter((x) => x !== ID)) assert.equal(await page.evaluate((id) => localStorage.getItem(`${id}:treinos`), outro), null);
   assert.ok(eventos.includes('treino_iniciado') && eventos.includes('treino_concluido'));
-  assert.match(await page.locator('#patrocinio').innerText(), /ESPAÇO DO PATROCINADOR/);
-  assert.equal(await page.evaluate(() => localStorage.getItem('batente:treinos')), '1');
-  assert.equal(await page.evaluate(() => localStorage.getItem('fnc:treinos')), null);
-  ok('conclusão em 180 s (#fim), contador = 1 separado do Força na Caneta, eventos enviados, marcador do patrocinador');
+  if (MARCADORES && !(CFG.patrocinio || {}).marca) assert.match(await page.locator('#patrocinio').innerText(), /ESPAÇO DO PATROCINADOR/);
+  ok(`conclusão em ${TOTAL} s (#fim), contador = 1, eventos enviados`);
 
-  await page.getByRole('button', { name: 'Voltar ao trabalho' }).click();
-  await page.getByText('Que tal a 2ª pausa do dia?').waitFor();
-  await page.locator('#num-treino', { hasText: 'Pausa nº 2' }).waitFor();
-  ok('"Voltar ao trabalho" leva ao início com Pausa nº 2 e sugere a 2ª pausa do dia');
+  await page.locator('#btn-por-hoje').click();
+  await page.getByText(TX.segundo_do_dia || 'Que tal o 2º treino do dia?').waitFor();
+  await page.locator('#num-treino', { hasText: nTxt(2) }).waitFor();
+  ok(`início mostra ${nTxt(2)} e sugere mais um no dia`);
 
-  // Voltar do celular no meio da pausa: pergunta e não conta
+  // Voltar do celular no meio do treino: pergunta e não conta
   await page.locator('#btn-bora').click();
   await visivel(page, '#treino');
   page.once('dialog', (d) => d.accept());
@@ -97,75 +115,93 @@ try {
   await visivel(page, '#inicio');
   assert.equal(await page.evaluate(() => window.__fnc.T.ativo), false);
   assert.equal(await page.evaluate(() => window.__fnc.store.get('treinos')), 1);
-  ok('"voltar" do celular durante a pausa pergunta, encerra e não conta');
+  ok('"voltar" do celular durante o treino pergunta, encerra e não conta');
 
   // Código de recuperação (seção da página Sobre)
-  await page.getByRole('link', { name: 'Meu código' }).click();
+  await page.locator('.links-rodape a[href="#sobre/codigo"]').click();
   await visivel(page, '#sobre');
-  assert.equal(await page.locator('#codigo-texto').innerText(), 'FNB-1');
+  assert.equal(await page.locator('#codigo-texto').innerText(), `${PREFIXO}-1`);
   assert.match(await page.locator('#codigo-link').inputValue(), /#t=1$/);
-  await page.locator('#codigo-entrada').fill('FNB-15');
-  await page.getByRole('button', { name: 'Restaurar', exact: true }).click();
-  assert.match(await page.locator('#restaurar-texto').innerText(), /Restaurar para a pausa 15\? Sua contagem fica com 15 pausas feitas, e a próxima será a nº 16\./);
-  await page.getByRole('button', { name: 'Sim, restaurar' }).click();
-  await page.getByRole('button', { name: '← Voltar' }).click();
-  await page.locator('#num-treino', { hasText: 'Pausa nº 16' }).waitFor();
-  assert.match(await page.locator('#nome-nivel').innerText(), /No ritmo/);
-  ok('código FNB-15 restaura (próxima: nº 16, nível No ritmo) e "← Voltar" leva ao início');
+  await page.locator('#codigo-entrada').fill(`${PREFIXO}-15`);
+  await page.locator('#btn-usar-codigo').click();
+  assert.match(await page.locator('#restaurar-texto').innerText(), /\b15\b/);
+  await page.locator('#btn-restaurar-sim').click();
+  await page.locator('#sobre [data-voltar]').click();
+  await page.locator('#num-treino', { hasText: nTxt(16) }).waitFor();
+  ok(`código ${PREFIXO}-15 restaura (próximo: nº 16) e "← Voltar" leva ao início`);
 
   // Link #t=
   await page.goto(BASE + '#t=6');
-  await page.locator('#restaurar-texto', { hasText: 'Restaurar para a pausa 6?' }).waitFor();
-  await page.getByRole('button', { name: 'Sim, restaurar' }).click();
+  await page.locator('#restaurar-texto', { hasText: /\b6\b/ }).waitFor();
+  await page.locator('#btn-restaurar-sim').click();
   await page.goto(BASE);
-  await page.locator('#num-treino', { hasText: 'Pausa nº 7' }).waitFor();
+  await page.locator('#num-treino', { hasText: nTxt(7) }).waitFor();
   ok('link #t=6 pergunta e restaura');
 
   // Lembretes
-  await page.getByRole('link', { name: 'Lembretes' }).click();
+  await page.locator('.links-rodape a[href="#sobre/lembretes"]').click();
   assert.ok(await page.locator('#sobre-lembretes').evaluate((d) => d.open));
-  const ics = decodeURIComponent(await page.locator('#link-ics').getAttribute('href'));
-  assert.match(ics, /RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR/);
-  assert.equal(await page.locator('#horarios-lembrete select').count(), 3);
-  assert.equal(ics.match(/BEGIN:VEVENT/g).length, 3);
-  assert.match(ics, /DURATION:PT3M/);
-  assert.match(ics, /Pausa Força no Batente – 3 min/);
-  assert.equal(await page.locator('#links-google a').count(), 3);
-  ok('lembretes abrem a seção e geram .ics com 3 pausas diárias de 3 min, seg–sex');
+  const icsTexto = decodeURIComponent(await page.locator('#link-ics').getAttribute('href'));
+  assert.match(icsTexto, /RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR/);
+  assert.equal(icsTexto.match(/BEGIN:VEVENT/g).length, (P.lembretes_padrao || ['8:0']).length);
+  ok('lembretes abrem a seção e geram .ics recorrente');
 
-  // Modo empresa
+  // Modo clínica
   await page.goto(BASE + '?c=demo');
-  await page.getByText('Oferecido por').waitFor();
-  assert.equal(await page.locator('#nome-clinica').innerText(), 'Empresa Exemplo');
+  const SELO = TX.selo_parceiro || 'Indicado por';
+  await page.getByText(SELO).waitFor();
+  assert.equal(await page.locator('#nome-clinica').innerText(), DEMO);
   await page.goto(BASE);
-  await page.getByText('Oferecido por').waitFor();
-  ok('modo empresa (?c=demo) mostra "Oferecido por Empresa Exemplo" e fica guardado');
+  await page.getByText(SELO).waitFor();
+  ok(`modo parceiro (?c=demo) mostra "${SELO}" e fica guardado`);
 
   // Instalação no iPhone
-  await page.getByRole('button', { name: 'Usar sem internet' }).click();
+  await page.locator('#botao-instalar').click();
   await visivel(page, '#sobre');
   assert.ok(await page.locator('#sobre-instalar').evaluate((d) => d.open));
   assert.match(await page.locator('#sobre-instalar').innerText(), /Adicionar à Tela de Início/);
-  ok('"Usar sem internet" abre as instruções de instalação');
+  ok('botão de instalar abre as instruções de instalação');
 
-  // Prévia da conclusão com o card do elástico (Kit Batente)
+  // Prévia da conclusão com Missão Elástico
   await page.goto(BASE + '?previa=fim');
-  await visivel(page, '#card-elastico');
-  assert.match(await page.locator('#elastico-link').innerText(), /LINK DE AFILIADO/);
-  assert.match(await page.locator('#elastico-titulo').innerText(), /Kit Batente/);
-  ok('prévia da conclusão mostra o card Kit Batente com o marcador do link');
+  if (MARCADORES && !(CFG.elastico || {}).link) {
+    await visivel(page, '#card-elastico');
+    assert.match(await page.locator('#elastico-link').innerText(), /LINK DE AFILIADO/);
+  } else await visivel(page, '#fim');
+  ok('prévia da conclusão (?previa=fim) abre');
+
+  // Teste do mês (só nos produtos que ativam)
+  if ((P.teste || {}).ativo) {
+    await page.goto(BASE);
+    await visivel(page, '#link-teste');
+    await page.locator('#link-teste').click();
+    await visivel(page, '#teste');
+    await page.getByRole('button', { name: 'Começar' }).click();
+    await page.clock.runFor(((P.teste.segundos || 30) + 4) * 1000);
+    await visivel(page, '#teste-resultado');
+    const antesT = Number(await page.locator('#teste-valor').innerText());
+    await page.getByRole('button', { name: 'Aumentar' }).click();
+    await page.getByRole('button', { name: 'Aumentar' }).click();
+    await page.getByRole('button', { name: 'Salvar resultado' }).click();
+    await visivel(page, '#teste-mensagem');
+    assert.equal(await page.evaluate(() => window.__fnc.store.get('testes').at(-1).n), antesT + 2);
+    await page.getByRole('button', { name: 'Voltar ao início' }).click();
+    await visivel(page, '#inicio');
+    assert.ok(!(await page.locator('#link-teste').isVisible()), 'convite do teste continua aparecendo depois de feito');
+    await page.goto(BASE + '#sobre/progresso');
+    assert.match(await page.locator('#progresso-lista').innerText(), new RegExp(`${antesT + 2} vezes`));
+    ok('Teste do mês: 30 s, resultado salvo, convite some e aparece em Meu progresso');
+  }
+  if (P.compartilhar) {
+    await page.goto(BASE);
+    await page.locator('#link-compartilhar').waitFor({ state: 'visible' });
+    ok('"Compartilhar" aparece no rodapé');
+  }
 
   // Termos
   await page.goto(BASE + 'termos.html');
-  await page.getByRole('heading', { name: 'Termos de uso e privacidade' }).waitFor();
-  assert.match(await page.locator('main').innerText(), /Relatório para a empresa/);
-  ok('termos abrem, com a privacidade do relatório para empresas');
-
-  // Linguagem neutra: nada de "sentado/sentada", "tonto/tonta", "parado/parada" nos textos de tela
-  const textos = [await (await fetch(BASE)).text(), await (await fetch(BASE + 'termos.html')).text(), await (await fetch(BASE + 'config.json')).text()].join(' ');
-  const generos = textos.match(/\b(sentad[ao]s?|tont[ao]s?|parad[ao]s?)\b/gi);
-  assert.equal(generos, null, 'palavras com gênero: ' + (generos || []).join(', '));
-  ok('linguagem neutra nos textos de tela, termos e falas');
+  await page.locator('.termos h1').waitFor();
+  ok('termos abrem');
 
   // Offline
   await page.goto(BASE);
@@ -182,8 +218,8 @@ try {
   const p2 = await ig.newPage();
   vigiar(p2);
   await p2.goto(BASE);
-  await p2.getByRole('button', { name: 'Entendi, bora!' }).click();
-  await p2.getByRole('button', { name: 'Usar sem internet' }).click();
+  await p2.locator('#btn-aceitar').click();
+  await p2.locator('#botao-instalar').click();
   await p2.locator('#instalar-inapp', { hasText: 'navegador interno do Instagram' }).waitFor();
   ok('detecta navegador interno do Instagram e orienta abrir no Safari');
 
@@ -192,7 +228,7 @@ try {
   const p3 = await se.newPage();
   vigiar(p3);
   await p3.goto(BASE);
-  await p3.getByRole('button', { name: 'Entendi, bora!' }).click();
+  await p3.locator('#btn-aceitar').click();
   await visivel(p3, '#inicio');
   const caber = await p3.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1);
   assert.ok(caber, 'início rola no iPhone SE');

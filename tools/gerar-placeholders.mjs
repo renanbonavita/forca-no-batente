@@ -8,11 +8,15 @@ mkdirSync(raiz + 'img/mov', { recursive: true });
 
 // Cores do produto (config.json → produto.cores), com os padrões do Força na Caneta.
 const cfg = JSON.parse(readFileSync(raiz + 'config.json', 'utf8'));
-const cor = { midia: '#FFEDE6', chao: '#F7D9CC', parede: '#C9B3A8', texto: '#2A1A14', texto_suave: '#6B5850', acento: '#B23A1C', principal: '#FF6B4A', ...((cfg.produto || {}).cores || {}) };
+const coresP = (cfg.produto || {}).cores || {};
+const cor = { parede: '#C9B3A8', texto: '#2A1A14', texto_suave: '#6B5850', acento: '#B23A1C', principal: '#FF6B4A', ...coresP };
+cor.midia = coresP.midia || coresP.principal_suave || '#FFEDE6';
+// Faixa do chão: cor própria (cores.chao) ou uma sombra leve sobre a cor da mídia.
+const chao = coresP.chao ? `fill="${coresP.chao}"` : 'fill="#000" opacity=".06"';
 const CORES = { pernas: cor.midia, empurrar: cor.midia, costas: cor.midia, extra: cor.midia };
 // Textos das 3 telas fixas (config.json → "placeholders"), com os padrões do Força na Caneta.
 const telas = { aquecimento: 'Sentada, no seu ritmo', descanso: 'Respira fundo', desaquecimento: 'Levante devagar no final', ...(cfg.placeholders || {}) };
-const ROTULO = { pernas: 'Pernas', empurrar: 'Empurrar', costas: 'Costas', extra: 'Extra' };
+const ROTULO = { pernas: 'Pernas', empurrar: 'Empurrar', costas: 'Costas', extra: 'Extra', ...((cfg.produto || {}).nomes_grupos || {}) };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 function quebrar(texto, max = 19) {
@@ -46,7 +50,7 @@ function svg(mov) {
   const _texto = linhas.map((l, i) => `<text x="24" y="${46 + i * 31}" font-size="26" font-weight="800">${esc(l)}</text>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="Nunito, Arial, sans-serif" fill="${cor.texto}">
 <rect width="480" height="300" fill="${fundo}"/>
-<rect x="0" y="222" width="480" height="78" fill="${cor.chao}"/>
+<rect x="0" y="222" width="480" height="78" ${chao}/>
 ${figura}
 <text x="24" y="40" font-size="18" font-weight="800" fill="${cor.acento}">${ROTULO[mov.grupo].toUpperCase()}</text>
 <text x="24" y="282" font-size="16" fill="${cor.texto_suave}">Ilustração provisória · vídeo em gravação</text>
@@ -55,10 +59,10 @@ ${figura}
 
 for (const mov of exercicios) writeFileSync(raiz + mov.placeholder, svg(mov));
 
-const simples = (titulo, sub, cor) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="Nunito, Arial, sans-serif" fill="${cor.texto}">
-<rect width="480" height="300" fill="${cor}"/>
+const simples = (titulo, sub, fundo) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="Nunito, Arial, sans-serif" fill="${cor.texto}">
+<rect width="480" height="300" fill="${fundo}"/>
 <g transform="translate(0 -48)">${pessoaSentada.replace(/285/g, '240').replace(/325/g, '280').replace(/320/g, '275')}</g>
-<rect x="0" y="222" width="480" height="78" fill="${cor.chao}"/>
+<rect x="0" y="222" width="480" height="78" ${chao}/>
 <text x="24" y="40" font-size="18" font-weight="800" fill="${cor.acento}">${titulo.toUpperCase()}</text>
 <text x="24" y="282" font-size="16" fill="${cor.texto_suave}">${sub}</text>
 </svg>\n`;

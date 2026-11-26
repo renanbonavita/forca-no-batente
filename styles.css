@@ -1,4 +1,4 @@
-/* Framework de micro-treinos (Força na Caneta e família) — estrutura inspirada no AuHug: telas por endereço, ação principal
+/* Força na Caneta — estrutura inspirada no AuHug: telas por endereço, ação principal
    presa ao rodapé, seções recolhíveis, contornos com contraste mínimo de 3:1 (WCAG 1.4.11),
    foco visível e alvos de toque de pelo menos 44px. Contraste validado em tests/contraste.mjs. */
 :root{
@@ -10,6 +10,8 @@
   --acento:#B23A1C;
   --coral:#FF6B4A;
   --coral-suave:#FFF0EA;
+  /* Fundo da área do vídeo/ilustração no treino (padrão: a cor suave). */
+  --midia:var(--coral-suave);
   --coral-hover:#F45D3B;
   /* Texto sobre o botão principal (troque para #FFFFFF se a cor principal for escura). */
   --texto-botao:#2A1A14;
@@ -18,8 +20,6 @@
   --atencao:#FFF6DE;
   /* Contorno de botões e campos: contraste mínimo de 3:1 com o fundo. */
   --contorno:#9A8478;
-  /* Fundo da área do vídeo/ilustração no treino. */
-  --midia:#FFEDE6;
   --cor-clinica:var(--acento);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -117,7 +117,6 @@ a{color:var(--acento)}
 /* Ação presa ao rodapé visível: nunca exige rolar, mesmo com a barra do navegador. */
 .fixo-rodape{position:sticky;bottom:0;margin-top:auto;padding-top:16px;
   padding-bottom:max(4px,env(safe-area-inset-bottom));
-  background:linear-gradient(to bottom,rgba(255,251,248,0),var(--fundo) 18px);
   background:linear-gradient(to bottom,color-mix(in srgb,var(--fundo) 0%,transparent),var(--fundo) 18px);
   display:flex;flex-direction:column;gap:10px}
 
@@ -224,7 +223,7 @@ html.reduzir-animacoes *,html.reduzir-animacoes *::before,html.reduzir-animacoes
   .tela{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
   .centro-inicio{gap:12px;padding:12px 0}
   .slogan{font-size:.9rem;margin-bottom:6px}
-  .bora{width:clamp(150px,30dvh,220px);box-shadow:0 0 0 8px var(--coral-suave)}
+  .bora{width:clamp(150px,27dvh,220px);box-shadow:0 0 0 8px var(--coral-suave)}
   .bora-texto{font-size:2.4rem}
   .bora-sub{font-size:.95rem}
   .tela-treino{gap:10px}
@@ -235,7 +234,26 @@ html.reduzir-animacoes *,html.reduzir-animacoes *::before,html.reduzir-animacoes
   .legenda{font-size:.98rem;min-height:44px;padding:8px 10px}
   .instrucao h1{font-size:1.8rem}
   .selo-fim{width:72px;height:72px;margin-bottom:14px}
-  .rodape{margin-top:12px}
+  .rodape{margin-top:8px}
+  .rodape p+p{margin-top:4px}
+  .links-rodape a{padding:8px 2px}
+}
+
+/* ---------- Teste do mês ---------- */
+.teste p{font-size:1.15rem}
+.relogio-teste{font-size:5.5rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:20px 0;line-height:1}
+.contador{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;gap:12px;margin-top:10px}
+.contador .secundario{font-size:2rem;min-height:72px;padding:0}
+.contador output{font-size:3.4rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+#link-teste{align-self:center}
+
+/* Telas muito baixas (ex.: iPhone SE com letra maior): o slogan sai para o BORA caber. */
+@media (max-height:620px){
+  .slogan{display:none}
+  .centro-inicio{gap:8px;padding:6px 0}
+  #link-teste{min-height:44px;padding:6px 14px}
+  .bora-texto{font-size:2.2rem}
+  .bora-sub{font-size:.8rem}
 }
 
 /* ---------- Termos ---------- */

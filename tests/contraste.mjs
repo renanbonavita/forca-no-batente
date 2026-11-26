@@ -16,6 +16,8 @@ const bloco = css.match(/:root\s*\{([\s\S]*?)\}/)[1];
 for (const [, nome, valor] of bloco.matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-f]{6})\b/gi)) v[nome] = valor;
 const cores = (config.produto || {}).cores || {};
 for (const [k, nome] of Object.entries(CORES_CSS)) if (/^#[0-9a-f]{6}$/i.test(cores[k] || '')) v[nome] = cores[k];
+// --midia usa a cor suave quando o produto não define uma própria (styles.css: --midia:var(--coral-suave)).
+if (!/^#[0-9a-f]{6}$/i.test(cores.midia || '')) v['--midia'] = v['--coral-suave'];
 
 const lum = (hex) => {
   const [r, g, b] = hex.match(/\w\w/g).map((h) => parseInt(h, 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
