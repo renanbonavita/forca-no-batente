@@ -1,0 +1,6 @@
+{
+  "_leia_me": "Modo empresa (o arquivo mantém o nome clinicas.json, usado pelo motor). Cada empresa cliente ganha um link: https://renanbonavita.github.io/forca-no-batente/?c=ID. O id só pode ter letras minúsculas, números e hífen. Na tela aparece \"Oferecido por NOME\" (texto em config.json → textos.selo_parceiro).",
+  "clinicas": [
+    { "id": "demo", "nome": "Empresa Exemplo", "logo": "clinicas/demo.svg", "cor": "#14544B" }
+  ]
+}

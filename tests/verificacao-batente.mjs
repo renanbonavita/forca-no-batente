@@ -1,0 +1,45 @@
+// Verificação de ponta a ponta usada para validar a configuração do Batente no framework.
+// Uso (dentro do repositório do Batente): node tests/verificacao-batente.mjs "$PWD" /tmp
+// Base para o tests/e2e.mjs definitivo do Batente.
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+const raiz = process.argv[2];
+const { iniciarServidor } = await import(raiz + '/tools/servidor.mjs');
+const { chromium, devices } = createRequire(import.meta.url)('playwright');
+const srv = await iniciarServidor(8195);
+const b = await chromium.launch();
+const ctx = await b.newContext({ ...devices['iPhone 13'] });
+const p = await ctx.newPage();
+const erros = []; p.on('pageerror', (e) => erros.push(e.message));
+await p.clock.install();
+await p.goto('http://localhost:8195/');
+await p.getByRole('button', { name: 'Entendi, bora!' }).click();
+await p.locator('#num-treino', { hasText: 'Pausa nº 1' }).waitFor();
+assert.match(await p.locator('#nome-nivel').innerText(), /Destravando/);
+const cor = await p.evaluate(() => getComputedStyle(document.getElementById('btn-bora')).backgroundColor);
+assert.equal(cor, 'rgb(31, 122, 109)');
+await p.screenshot({ path: process.argv[3] + '/batente-inicio.png' });
+await p.locator('#btn-bora').click();
+assert.equal(await p.evaluate(() => window.__fnc.T.total), 180);
+assert.equal(await p.evaluate(() => window.__fnc.T.etapas.filter((e) => e.tipo === 'descanso').length), 3);
+const falas = [];
+await p.exposeFunction('reg', (t) => falas.push(t));
+await p.evaluate(() => new MutationObserver(() => window.reg(document.getElementById('legenda').textContent)).observe(document.getElementById('legenda'), { childList: true, characterData: true, subtree: true }));
+for (let s = 0; s < 181; s++) await p.clock.runFor(1000);
+await p.locator('#fim').waitFor({ state: 'visible' });
+assert.match(await p.locator('#titulo-fim').innerText(), /Pronto! Pausa nº 1/);
+assert.ok(falas.some((f) => f.startsWith('A seguir:')), 'nenhum "A seguir" tocou');
+assert.equal(await p.evaluate(() => localStorage.getItem('batente:treinos')), '1');
+assert.equal(await p.evaluate(() => localStorage.getItem('fnc:treinos')), null);
+await p.goto('http://localhost:8195/#sobre/codigo');
+assert.equal(await p.locator('#codigo-texto').innerText(), 'FNB-1');
+await p.goto('http://localhost:8195/#sobre/lembretes');
+assert.equal(await p.locator('#horarios-lembrete select').count(), 3);
+const ics = decodeURIComponent(await p.locator('#link-ics').getAttribute('href'));
+assert.equal(ics.match(/BEGIN:VEVENT/g).length, 3);
+assert.match(ics, /DURATION:PT3M/);
+assert.match(ics, /Pausa Força no Batente – 3 min/);
+assert.equal(await p.locator('#links-google a').count(), 3);
+assert.deepEqual(erros, []);
+console.log('Batente OK: 180 s, 3 descansos, "A seguir" tocou (' + falas.filter((f) => f.startsWith('A seguir:')).length + 'x), FNB-1, 3 lembretes, armazenamento separado, cor aplicada');
+await b.close(); srv.close();

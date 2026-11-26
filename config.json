@@ -1,0 +1,180 @@
+{
+  "_leia_me": "Força no Batente – pausa ativa no trabalho. Mesmo framework do Força na Caneta (veja FRAMEWORK.md). Textos em linguagem neutra (público misto).",
+  "produto": {
+    "id": "batente",
+    "nome": "Força no Batente",
+    "prefixo_codigo": "FNB",
+    "prefixos_aceitos": [],
+    "titulo_lembrete": "Pausa Força no Batente – 3 min",
+    "descricao_lembrete": "Hora da pausa de 3 minutos! Levante, destrave o corpo e volte melhor.",
+    "lembretes_padrao": [
+      "10:0",
+      "14:0",
+      "16:0"
+    ],
+    "duracao": {
+      "aquecimento": 15,
+      "exercicio": 30,
+      "descanso": 10,
+      "desaquecimento": 15,
+      "descanso_final": false,
+      "total_segundos": 180
+    },
+    "niveis": [
+      {
+        "nivel": 1,
+        "nome": "Destravando",
+        "de": 1,
+        "ate": 10
+      },
+      {
+        "nivel": 2,
+        "nome": "No ritmo",
+        "de": 11,
+        "ate": 30
+      },
+      {
+        "nivel": 3,
+        "nome": "Expediente Forte",
+        "de": 31,
+        "ate": null
+      }
+    ],
+    "cores": {
+      "principal": "#1F7A6D",
+      "principal_hover": "#18665B",
+      "principal_suave": "#E3F1ED",
+      "acento": "#14544B",
+      "texto_botao": "#FFFFFF",
+      "fundo": "#F5FAF8",
+      "superficie": "#FFFFFF",
+      "borda": "#CFE2DC",
+      "texto": "#132B27",
+      "texto_suave": "#4D625D",
+      "contorno": "#728B85",
+      "midia": "#E3F1ED",
+      "chao": "#C7E0D8",
+      "parede": "#A9C4BC"
+    },
+    "objeto_extra": "garrafa d'água fechada, de até 1 litro",
+    "meta_diaria": 3
+  },
+  "textos": {
+    "rotulo_sessao": "Pausa",
+    "segundo_do_dia": "Que tal a 2ª pausa do dia?",
+    "varios_no_dia": "Hoje já foram {n} pausas. Seu corpo agradece!",
+    "titulo_fim": "Pronto! {rotulo} nº {n} 🎉",
+    "confirmar_encerrar": "Encerrar a pausa agora? Ela não vai entrar na contagem.",
+    "aquecimento_descricao": "Na cadeira, costas retas. Siga a voz: marcha leve, ombros soltos e olhar longe da tela.",
+    "ultimo_descanso_descricao": "Respire fundo. Já já vem a respiração final.",
+    "desaquecimento_descricao": "Respire e alongue. No final, levante devagar antes de voltar ao trabalho.",
+    "bora_sub": "pausa de 3 min",
+    "requisitos_inicio": "Cadeira, uma mesa firme e sua garrafa d'água.",
+    "selo_parceiro": "Oferecido por",
+    "restaurar_um": "Restaurar para a pausa 1? Sua contagem fica com 1 pausa feita, e a próxima será a nº 2.",
+    "restaurar_varios": "Restaurar para a pausa {n}? Sua contagem fica com {n} pausas feitas, e a próxima será a nº {prox}."
+  },
+  "responsavel_tecnico": {
+    "nome": "[NOME DO RESPONSÁVEL TÉCNICO]",
+    "cref": "[NÚMERO]-G/[UF]"
+  },
+  "slogan": "Três minutos de pausa.\nO corpo destrava, a cabeça agradece.",
+  "previa": {
+    "titulo": "Força no Batente",
+    "linha1": "Pausa ativa de 3 min no trabalho.",
+    "linha2": "Cadeira, mesa e bora.",
+    "selo": "Sem cadastro · funciona offline"
+  },
+  "placeholders": {
+    "aquecimento": "Na cadeira, no seu ritmo",
+    "descanso": "Respira fundo",
+    "desaquecimento": "Levante devagar no final"
+  },
+  "roteiro": {
+    "cenario": "Ambiente de escritório ou home office, fundo claro e liso, luz natural. Cadeira firme **sem rodinhas** (ou encostada na parede), mesa firme e garrafa d'água fechada visível.",
+    "modelo": "Pessoas reais de idades, gêneros e corpos variados, com roupa de trabalho (social ou casual), sem foco em corpo \"ideal\".",
+    "voz": "voz animada e acolhedora (feminina ou masculina, sempre a mesma pessoa), com frases neutras em gênero"
+  },
+  "contato_email": "[seu-email-de-contato@exemplo.com]",
+  "mostrar_marcadores_de_lugar": true,
+  "patrocinio": {
+    "marca": "",
+    "link": "",
+    "texto": "Pausa oferecida por"
+  },
+  "elastico": {
+    "link": "",
+    "a_partir_do_treino": 15,
+    "repetir_a_cada": 10,
+    "titulo": "Kit Batente",
+    "texto": "Quer dar um upgrade na pausa? Um elástico na gaveta deixa os movimentos mais fortes.",
+    "botao": "Quero meu elástico"
+  },
+  "analytics": {
+    "goatcounter": "",
+    "plausible_dominio": "",
+    "debug": false
+  },
+  "audio": {
+    "usar_mp3": false
+  },
+  "midia": {
+    "usar_videos": false
+  },
+  "falas": {
+    "aquecimento-1": "Bora destravar! Na cadeira, costas retas. Marcha leve, levantando os joelhos alternados.",
+    "aquecimento-2": "Gira os ombros pra trás, bem devagar.",
+    "aquecimento-3": "Tira os olhos da tela e olha pra longe. Respira fundo.",
+    "cadeira-alerta": "Cadeira firme, sem rodinhas, ou encostada na parede? Então bora.",
+    "levanta-devagar": "Levanta devagar.",
+    "troca-lado": "Troca de lado!",
+    "ultimo-descanso": "Última troca! Já já vem a respiração final.",
+    "desaquecimento-1": "Fechando. Na cadeira, puxa o ar pelo nariz e solta devagar pela boca.",
+    "desaquecimento-2": "Entrelaça as mãos e estica os braços pra frente, alongando as costas.",
+    "desaquecimento-3": "Pronto. Pode voltar pro trabalho, agora destravado.",
+    "a-seguir": "A seguir:"
+  },
+  "frases_durante": [
+    "Costas retas, ombro longe da orelha.",
+    "Respira! Reunião nenhuma é mais importante que oxigênio.",
+    "Isso! Sua coluna mandou um joinha.",
+    "Devagar e com controle. Não é corrida.",
+    "Ninguém tá olhando. E se tiver, chama pra fazer junto!",
+    "Barriga firme, postura de quem acabou de receber uma promoção.",
+    "Três minutos agora valem horas de costas felizes.",
+    "Se precisar, usa a versão mais fácil. Fazer é o que conta!",
+    "Mexer o corpo também é produtividade.",
+    "Pés firmes no chão, cabeça nas nuvens só por um minutinho."
+  ],
+  "frases_levantar": [
+    "Senta, levanta... a cadeira achou que ia descansar.",
+    "Levanta devagar, que pressa já basta a do prazo.",
+    "Sobe com calma, desce com classe."
+  ],
+  "frases_objeto": [
+    "A garrafa virou halter. Hidratação e força num só objeto!",
+    "Segura firme essa garrafa, mas sem apertar o ombro.",
+    "Depois do exercício, um gole dessa garrafa vai bem."
+  ],
+  "frases_10s": [
+    "Mais 10 segundos. O e-mail espera.",
+    "Só mais 10! Já dá pra sentir o corpo acordando.",
+    "Reta final: 10 segundinhos.",
+    "Dez segundos. Capricha, sem prender a respiração."
+  ],
+  "frases_descanso": [
+    "Respira e se prepara pro próximo.",
+    "Solta os ombros.",
+    "Sacode as mãos, relaxa o rosto."
+  ],
+  "frases_conclusao": [
+    "Pausa feita! Três minutos de pura força no batente 💪",
+    "Corpo destravado. Pode voltar, agora com outra cara.",
+    "Sua coluna mandou dizer: obrigado!",
+    "Missão cumprida. A cadeira sobreviveu e você também.",
+    "Mais uma pausa no bolso. Que tal a próxima daqui a duas horas?",
+    "Feito! Um gole de água pra fechar com chave de ouro.",
+    "Pausa ativa: o único compromisso da agenda que dá energia.",
+    "Pronto. Agora sim dá pra encarar a próxima reunião."
+  ]
+}

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Força no Batente: pausa ativa de 3 minutos no trabalho</title>
+<meta name="description" content="Pausa ativa de 3 minutos para quem passa o dia na cadeira, em casa ou no escritório. Sem cadastro, sem suar e sem deitar no chão, com voz e legendas, e funciona sem internet.">
+<link rel="canonical" href="https://renanbonavita.github.io/forca-no-batente/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://plausible.io; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://*.goatcounter.com https://plausible.io; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Força no Batente",
+  "url": "https://renanbonavita.github.io/forca-no-batente/",
+  "description": "Pausa ativa de 3 minutos no trabalho, em casa ou no escritório, com cadeira, mesa firme e uma garrafa d'água. Com voz, legendas e funcionamento sem internet.",
+  "inLanguage": "pt-BR",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Android, iOS, navegador",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+  "accessibilityFeature": ["legendas", "leitura em voz alta", "alto contraste", "funciona sem internet"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Quanto tempo dura a pausa?", "acceptedAnswer": { "@type": "Answer", "text": "Três minutos: aquecimento, quatro movimentos curtos e uma respiração final." } },
+    { "@type": "Question", "name": "Preciso de equipamento?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Só a sua cadeira, uma mesa firme ou uma parede e, em alguns movimentos, uma garrafa d'água fechada." } },
+    { "@type": "Question", "name": "Vou suar ou precisar deitar no chão?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Os movimentos são leves, feitos na cadeira ou em pé, e dá para fazer com roupa de trabalho." } },
+    { "@type": "Question", "name": "Minha empresa vê o que eu faço?", "acceptedAnswer": { "@type": "Answer", "text": "Não. A empresa recebe apenas números agregados da equipe, nunca dados de uma pessoa." } },
+    { "@type": "Question", "name": "Funciona sem internet?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Depois de aberto uma vez com internet, o app guarda tudo no celular e abre mesmo sem sinal." } },
+    { "@type": "Question", "name": "Substitui o acompanhamento profissional?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Os movimentos são genéricos e não substituem avaliação médica, fisioterapêutica ou de profissional de educação física." } }
+  ]
+}
+</script>
+<meta name="theme-color" content="#F5FAF8">
+<meta property="og:url" content="https://renanbonavita.github.io/forca-no-batente/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Força no Batente: pausa ativa de 3 minutos no trabalho">
+<meta property="og:description" content="Cadeira, mesa e 3 minutos. Sem cadastro, sem suar, funciona sem internet.">
+<meta property="og:image" content="https://renanbonavita.github.io/forca-no-batente/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Batente">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Ícones (traço único) -->
+<svg width="0" height="0" class="u-oculto" aria-hidden="true"><defs>
+  <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-voz" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-pular" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18 5v14"/></symbol>
+  <symbol id="i-folha" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19l7-7"/></symbol>
+  <symbol id="i-cadeira" viewBox="0 0 24 24"><path d="M7 3v18M7 12h10v9M17 12V9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</defs></svg>
+
+<!-- ===== AVISO (primeiro acesso) ===== -->
+<section id="aviso" class="tela" aria-labelledby="titulo-aviso">
+  <div class="texto">
+    <img class="logo-sobre" src="icons/logo.svg" alt="" width="64" height="64">
+    <h1 id="titulo-aviso">Antes de começar</h1>
+    <p>O Força no Batente traz pausas ativas com movimentos genéricos, sem orientação individual. Ele não substitui avaliação médica, fisioterapêutica ou de profissional de educação física. Responsável técnico: <span data-rt-nome></span>, CREF <span data-rt-cref></span>.</p>
+    <ul class="lista-cuidados">
+      <li>Se você tem dor, lesão ou alguma condição de saúde, converse com seu médico antes de começar.</li>
+      <li>Depois de muito tempo na cadeira, levante devagar e com calma.</li>
+      <li>Cadeira com rodinhas não serve de apoio. Para se apoiar, use só uma mesa firme e pesada ou a parede.</li>
+      <li>Levantar e sentar, só com cadeira fixa ou com o encosto encostado na parede.</li>
+      <li>Nada no chão e nada que faça suar: dá para fazer com roupa de trabalho, em piso que não escorrega.</li>
+      <li>Pare na hora se sentir dor, formigamento, tontura, falta de ar, dor no peito ou mal-estar.</li>
+    </ul>
+    <p class="fraco"><a href="termos.html">Termos de uso</a></p>
+  </div>
+  <div class="fixo-rodape">
+    <button class="principal" type="button" id="btn-aceitar">Entendi, bora!</button>
+  </div>
+</section>
+
+<!-- ===== INÍCIO ===== -->
+<main id="inicio" class="tela" aria-label="Início">
+  <div class="marca">
+    <img class="logo-marca" src="icons/logo.svg" alt="" width="28" height="28"><span data-produto-nome>Força no Batente</span>
+    <button class="botao-instalar" id="botao-instalar" type="button" hidden><svg class="ic ic-18"><use href="#i-baixar"/></svg>Usar sem internet</button>
+  </div>
+  <p id="slogan" class="slogan"><span>Três minutos de pausa.</span><span>O corpo destrava, a cabeça agradece.</span></p>
+  <p id="selo-clinica" class="selo-clinica" hidden><img id="logo-clinica" alt="" width="24" height="24"><span><span id="selo-texto">Oferecido por</span> <strong id="nome-clinica"></strong></span></p>
+
+  <div class="centro-inicio">
+    <p class="info-treino"><strong id="num-treino">Pausa nº 1</strong> · <span id="nome-nivel">Destravando</span></p>
+    <button class="bora" type="button" id="btn-bora">
+      <span class="bora-texto">BORA</span>
+      <span class="bora-sub"><span aria-hidden="true">💪</span> <span id="bora-sub">pausa de 3 min</span></span>
+    </button>
+    <p id="msg-hoje" class="msg-hoje" hidden></p>
+    <p class="fraco" id="requisitos-inicio">Cadeira, uma mesa firme e sua garrafa d'água.</p>
+  </div>
+
+  <footer class="rodape">
+    <p class="links-rodape"><span class="it"><a href="#sobre"><img class="logo-rodape" src="icons/logo.svg" alt="" width="22" height="22">Sobre</a>&nbsp;·</span> <span class="it"><a href="#sobre/lembretes">Lembretes</a>&nbsp;·</span> <span class="it"><a href="#sobre/codigo">Meu código</a>&nbsp;·</span> <span class="it"><a href="termos.html">Termos</a></span></p>
+    <p class="rt">Responsável técnico: <span data-rt-nome></span> · CREF <span data-rt-cref></span></p>
+  </footer>
+</main>
+
+<!-- ===== PAUSA (a tela continua com id "treino", nome usado pelo motor) ===== -->
+<section id="treino" class="tela tela-treino" aria-label="Pausa">
+  <div class="barra">
+    <button class="voltar" type="button" id="btn-encerrar">← Encerrar</button>
+    <button class="ouvir" type="button" id="btn-voz" aria-pressed="true"><svg class="ic"><use href="#i-voz"/></svg><span>Voz</span></button>
+  </div>
+  <div class="progresso">
+    <p class="progresso-texto"><strong id="etapa-rotulo">Aquecimento</strong><span id="tempo-total">3:00 restantes</span></p>
+    <div class="trilho" role="progressbar" aria-label="Progresso da pausa" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" id="barra"><div class="trilho-cheio" id="barra-preenchida"></div></div>
+  </div>
+
+  <div class="midia">
+    <video id="video" muted playsinline loop autoplay preload="auto" hidden aria-hidden="true"></video>
+    <img id="placeholder" src="img/aquecimento.svg" alt="">
+    <div id="cronometro" class="cronometro" aria-hidden="true">15</div>
+  </div>
+
+  <div class="mov">
+    <h1 id="nome-mov">Aquecimento</h1>
+    <p id="descricao-mov" class="fraco"></p>
+  </div>
+  <p id="aviso-tela" class="fraco u-texto-menor" hidden>Mantenha a tela ligada durante a pausa.</p>
+
+  <div class="fixo-rodape controles">
+    <p id="alerta" class="alerta" role="status" hidden><svg class="ic"><use href="#i-cadeira"/></svg><span id="alerta-texto"></span></p>
+    <p class="legenda"><svg class="ic"><use href="#i-voz"/></svg><span id="legenda" aria-live="polite"></span></p>
+    <button class="secundario" type="button" id="btn-pausar"><svg class="ic"><use href="#i-pausa"/></svg><span>Pausar</span></button>
+    <button class="secundario" type="button" id="btn-pular"><svg class="ic"><use href="#i-pular"/></svg><span>Pular</span></button>
+    <button class="alternar" type="button" id="btn-facil" aria-pressed="false"><svg class="ic"><use href="#i-folha"/></svg><span>Versão mais fácil</span></button>
+  </div>
+</section>
+
+<!-- ===== CONCLUSÃO ===== -->
+<section id="fim" class="tela" aria-labelledby="titulo-fim">
+  <canvas id="confete" class="confete" aria-hidden="true"></canvas>
+  <div class="instrucao">
+    <span class="selo-fim" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+    <h1 id="titulo-fim">Pronto! Pausa nº 1 🎉</h1>
+    <p id="frase-fim"></p>
+    <p id="msg-nivel" class="msg-nivel" hidden></p>
+  </div>
+
+  <div id="card-elastico" class="caixa card-elastico" hidden>
+    <div class="caixa-topo">
+      <h2 id="elastico-titulo">Kit Batente</h2>
+      <button class="fechar" type="button" id="btn-dispensar-elastico" aria-label="Dispensar sugestão do elástico"><svg class="ic"><use href="#i-fechar"/></svg></button>
+    </div>
+    <p id="elastico-texto"></p>
+    <a id="elastico-link" class="botao-link" target="_blank" rel="sponsored noopener"></a>
+  </div>
+  <p id="patrocinio" class="patrocinio" hidden></p>
+
+  <div class="fixo-rodape">
+    <button class="principal" type="button" id="btn-mais-uma">Mais uma rodada?</button>
+    <button class="voltar largo" type="button" id="btn-por-hoje">Voltar ao trabalho</button>
+  </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section id="sobre" class="tela">
+  <button class="voltar" type="button" data-voltar>← Voltar</button>
+  <div class="texto">
+    <img class="logo-sobre" src="icons/logo.svg" alt="" loading="lazy" width="64" height="64">
+    <h1>Sobre o Força no Batente</h1>
+    <p>Uma pausa ativa de <strong>3 minutos</strong> para quem passa o dia na cadeira, em casa ou no escritório. Você toca em BORA e a voz guia cada movimento. Sem deitar no chão e sem suar.</p>
+    <p class="fraco">Os movimentos são genéricos e não substituem avaliação médica, fisioterapêutica ou de profissional de educação física. Responsável técnico: <span data-rt-nome></span>, CREF <span data-rt-cref></span>.</p>
+
+    <p class="dica-secoes fraco">Toque num assunto para abrir.</p>
+
+    <details class="secao" id="sobre-como">
+      <summary><h2>Como funciona</h2></summary>
+      <ul>
+        <li><strong>15 s</strong> de aquecimento, na cadeira.</li>
+        <li><strong>4 movimentos</strong> de 30 s, com 10 s de troca entre eles: pernas, empurrar, costas e um extra.</li>
+        <li><strong>15 s</strong> de respiração final. No final, levante devagar antes de voltar ao trabalho.</li>
+      </ul>
+      <p>São 3 minutos no total. A cada pausa os movimentos mudam, e o nível sobe com a prática: <strong>Destravando</strong> (pausas 1 a 10), <strong>No ritmo</strong> (11 a 30) e <strong>Expediente Forte</strong> (31 em diante).</p>
+      <p>O ideal são <strong>3 pausas por dia</strong>, por exemplo às 10h, 14h e 16h.</p>
+      <p class="fraco">Achou difícil? Toque em <strong>Versão mais fácil</strong> durante o movimento.</p>
+    </details>
+
+    <details class="secao" id="sobre-movimentos">
+      <summary><h2>Os movimentos</h2></summary>
+      <p class="fraco">Tudo na cadeira ou em pé, ao lado da mesa. Alguns usam uma garrafa d'água fechada, de até 1 litro, como peso.</p>
+      <div id="lista-movimentos"></div>
+    </details>
+
+    <details class="secao" id="sobre-instalar">
+      <summary><h2>Deixe na tela inicial</h2></summary>
+      <p id="instalar-inapp" class="aviso-inapp" hidden></p>
+      <p>Assim a pausa abre com um toque e funciona também sem internet.</p>
+      <button class="botao-link" type="button" id="btn-instalar-agora" hidden>Instalar agora</button>
+      <p><strong>iPhone (Safari):</strong></p>
+      <ol>
+        <li>Toque em <strong>⋯ (Mais)</strong> e depois em <strong>Compartilhar</strong>.</li>
+        <li>Role e toque em <strong>Adicionar à Tela de Início</strong>.</li>
+        <li>Toque em <strong>Adicionar</strong>.</li>
+      </ol>
+      <p class="u-mt14"><strong>Android (Chrome):</strong></p>
+      <ol>
+        <li>Toque no menu <strong>⋮</strong> no canto superior.</li>
+        <li>Toque em <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+        <li>Confirme. O ícone do Força no Batente aparece junto com seus apps.</li>
+      </ol>
+      <p class="u-mt14 fraco">No iPhone, o app instalado pode começar a contagem do zero. Se acontecer, use <a href="#sobre/codigo">Meu código</a>.</p>
+    </details>
+
+    <details class="secao" id="sobre-lembretes">
+      <summary><h2>Lembretes</h2></summary>
+      <p>Três lembretes por dia, de segunda a sexta, na agenda do celular ou do computador: <strong>“Pausa Força no Batente – 3 min”</strong>. Escolha os horários que combinam com a sua rotina.</p>
+      <p class="rotulo-campo">Que horas?</p>
+      <div id="horarios-lembrete" class="horarios"></div>
+      <div class="botoes-linha">
+        <a class="botao-link" id="link-ics" download="lembrete-forca-no-batente.ics" href="#">Adicionar à agenda</a>
+      </div>
+      <div class="botoes-linha" id="links-google"></div>
+      <p class="u-mt8 fraco u-texto-menor">No iPhone, o arquivo abre no app Calendário: toque em “Adicionar todos”. No computador, ele abre no Outlook ou na agenda que você usa.</p>
+    </details>
+
+    <details class="secao" id="sobre-codigo">
+      <summary><h2>Meu código</h2></summary>
+      <div id="restaurar-caixa" class="caixa" role="alert" hidden>
+        <p id="restaurar-texto"></p>
+        <div class="botoes-linha">
+          <button class="botao-link destaque" type="button" id="btn-restaurar-sim">Sim, restaurar</button>
+          <button class="botao-link" type="button" id="btn-restaurar-nao">Agora não</button>
+        </div>
+      </div>
+      <p>Se o celular apagar sua contagem de pausas, este código recupera:</p>
+      <p class="codigo" id="codigo-texto">FNB-0</p>
+      <label class="rotulo-campo" for="codigo-link">Link de recuperação</label>
+      <input class="campo" id="codigo-link" readonly>
+      <div class="botoes-linha">
+        <button class="botao-link" type="button" id="btn-copiar">Copiar link</button>
+      </div>
+      <p id="copiado" class="u-mt8 fraco" role="status"></p>
+      <label class="rotulo-campo u-mt14" for="codigo-entrada">Tem um código? Digite aqui:</label>
+      <input class="campo" id="codigo-entrada" placeholder="FNB-15" autocomplete="off" autocapitalize="characters">
+      <div class="botoes-linha">
+        <button class="botao-link" type="button" id="btn-usar-codigo">Restaurar</button>
+      </div>
+      <p id="codigo-erro" class="u-mt8 erro" role="alert"></p>
+    </details>
+
+    <details class="secao" id="sobre-voz">
+      <summary><h2>Voz e animações</h2></summary>
+      <label class="opcao"><input type="checkbox" id="opcao-voz" checked><span>Falar as instruções em voz alta durante a pausa</span></label>
+      <label class="opcao"><input type="checkbox" id="opcao-reduzir"><span>Reduzir animações (sem confete)</span></label>
+      <p class="u-mt8 fraco u-texto-menor">As legendas aparecem sempre. No escritório, dá para desligar a voz e seguir só pelas legendas.</p>
+    </details>
+
+    <details class="secao" id="sobre-seguranca">
+      <summary><h2>Cuidados</h2></summary>
+      <ul>
+        <li>Se você tem dor, lesão ou alguma condição de saúde, converse com seu médico antes de começar.</li>
+        <li>Levante devagar, principalmente depois de muito tempo na cadeira.</li>
+        <li>Cadeira com rodinhas não serve de apoio: apoie as mãos só em mesa firme e pesada ou na parede.</li>
+        <li>Levantar e sentar, só com cadeira fixa ou com o encosto encostado na parede.</li>
+        <li>Garrafa d'água bem fechada, de até 1 litro.</li>
+        <li>Pare se sentir dor, formigamento, tontura, falta de ar, dor no peito ou mal-estar.</li>
+      </ul>
+    </details>
+
+    <details class="secao" id="sobre-perguntas">
+      <summary><h2>Perguntas frequentes</h2></summary>
+      <div class="faq">
+        <h3>Preciso pagar ou fazer cadastro?</h3>
+        <p>Não. Para quem usa, não tem cadastro nem custo. Empresas podem oferecer o Força no Batente para suas equipes.</p>
+        <h3>Preciso de equipamento?</h3>
+        <p>Não. Só a sua cadeira, uma mesa firme ou uma parede e, em alguns movimentos, uma garrafa d'água fechada.</p>
+        <h3>Vou suar ou precisar deitar no chão?</h3>
+        <p>Não. Os movimentos são leves, feitos na cadeira ou em pé, e dá para fazer com roupa de trabalho.</p>
+        <h3>Dá para fazer no escritório?</h3>
+        <p>Sim. Cabe ao lado da mesa, leva 3 minutos e a voz pode ficar desligada (as legendas continuam).</p>
+        <h3>Minha cadeira tem rodinhas. E agora?</h3>
+        <p>Sem problema para os movimentos na cadeira. Para se apoiar, use a mesa ou a parede. Para levantar e sentar, encoste o encosto na parede ou faça a versão mais fácil.</p>
+        <h3>Minha empresa vê o que eu faço?</h3>
+        <p>Não. A empresa recebe só números da equipe toda, como “300 pausas no mês”. Nunca dados de uma pessoa.</p>
+        <h3>Funciona sem internet?</h3>
+        <p>Sim. Depois de aberto uma vez com internet, o app guarda tudo no celular.</p>
+        <h3>Funciona no iPhone, no Android e no computador?</h3>
+        <p>Sim. No iPhone, use o Safari; no Android, o Chrome. No computador, qualquer navegador atual.</p>
+      </div>
+    </details>
+
+    <details class="secao">
+      <summary><h2>Privacidade</h2></summary>
+      <p>Sem cadastro e sem cookies de rastreamento. Não pedimos nome, e-mail, cargo nem dado de saúde. A contagem de pausas e suas preferências ficam <strong>só neste aparelho</strong>.</p>
+      <p>Usamos um contador de acessos sem cookies e sem dados pessoais, que registra apenas números agregados, como quantas pausas foram concluídas.</p>
+      <p>Se você entrou pelo link da sua empresa, ela recebe <strong>só o total da equipe</strong>, nunca o que uma pessoa fez.</p>
+      <p><a href="termos.html">Termos de uso e privacidade completos</a></p>
+    </details>
+  </div>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

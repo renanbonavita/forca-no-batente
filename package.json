@@ -1,0 +1,16 @@
+{
+  "name": "forca-no-batente",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PWA de pausa ativa de 3 minutos no trabalho.",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/servidor.mjs",
+    "test": "node --test tests/logica.test.mjs && node tests/contraste.mjs",
+    "e2e": "node tests/e2e.mjs",
+    "placeholders": "node tools/gerar-placeholders.mjs",
+    "roteiro": "node tools/gerar-roteiro.mjs",
+    "icones": "node tools/gerar-icones.mjs",
+    "og": "node tools/gerar-og.mjs"
+  }
+}

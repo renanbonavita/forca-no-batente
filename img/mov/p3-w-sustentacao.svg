@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" font-family="Nunito, Arial, sans-serif" fill="#132B27">
+<rect width="480" height="300" fill="#E3F1ED"/>
+<rect x="0" y="222" width="480" height="78" fill="#C7E0D8"/>
+<g transform="translate(-60 -48)"><rect x="226" y="60" width="14" height="210" fill="#A9C4BC"/>
+
+<g stroke="#132B27" stroke-width="8" stroke-linecap="round" fill="none">
+  <path d="M360 135 v70 l-12 60"/><path d="M360 205 l12 60"/><path d="M360 155 l-40 25"/></g><circle cx="360" cy="113" r="16" fill="#132B27"/>
+</g>
+<text x="24" y="40" font-size="18" font-weight="800" fill="#14544B">COSTAS</text>
+<text x="24" y="282" font-size="16" fill="#4D625D">Ilustração provisória · vídeo em gravação</text>
+</svg>
